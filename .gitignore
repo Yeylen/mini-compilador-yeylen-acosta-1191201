@@ -1,0 +1,36 @@
+# Carpetas de compilación
+build/
+CMakeFiles/
+
+# Archivos generados por CMake / Ninja
+CMakeCache.txt
+cmake_install.cmake
+build.ninja
+.ninja_deps
+.ninja_log
+compile_commands.json
+Makefile
+
+# Archivos objeto y librerías
+*.o
+*.obj
+*.a
+*.lib
+*.dll.a
+
+# Dumps y temporales
+*.exe.stackdump
+*.log
+*.tmp
+*.temp
+
+# Configuración de editores
+.vscode/
+.idea/
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store
+
+# Opcional: si no quieres subir ejecutables generados
+# *.exe

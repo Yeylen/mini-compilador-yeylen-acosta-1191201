@@ -1,0 +1,457 @@
+YEYLEN ACOSTA 1-19-1201
+
+Puede probarlos debe de pegarlo en el panel de C ojo cada panel es sizeable por lo que puede agrandarlos o achicarlos por el borde
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 1) Prueba básica mínima
+
+**Sirve para probar:**
+léxico, sintáctico, tabla de símbolos, código intermedio, traducción.
+
+```c
+int main()
+{
+    int a = 9;
+    printf("Hola mundo");
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* `main` y `printf` en la tabla de símbolos
+* variable `a`
+* código intermedio simple
+* traducción limpia
+
+-----------------------------------------------------------------------------------------------------------------------------------
+# 2) Declaraciones y operaciones aritméticas
+
+**Sirve para probar:**
+tokens, AST, semántica básica, código intermedio con temporales.
+
+```c
+int main()
+{
+    int a = 10;
+    int b = 5;
+    int c = 0;
+
+    c = a + b * 2;
+    printf("Resultado");
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* operadores `+`, `*`, `=`
+* prioridad de multiplicación antes de suma
+* tabla con `a`, `b`, `c`
+* temporales en código intermedio
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 3) Condicional simple if else
+
+**Sirve para probar:**
+sintaxis de control, AST, código intermedio con saltos.
+
+```c
+int main()
+{
+    int a = 10;
+
+    if (a > 5)
+    {
+        printf("Mayor");
+    }
+    else
+    {
+        printf("Menor o igual");
+    }
+
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* nodo `if`
+* comparación `>`
+* ramas verdadera y falsa
+* `if_false`, `goto` o etiquetas en código intermedio
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 4) While básico
+
+**Sirve para probar:**
+estructuras repetitivas, AST, código intermedio con etiquetas.
+
+```c
+int main()
+{
+    int i = 0;
+
+    while (i < 3)
+    {
+        printf("Iterando");
+        i = i + 1;
+    }
+
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* `while`
+* comparación `<`
+* actualización de variable
+* saltos y etiquetas en intermedio
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 5) Función con parámetros y retorno
+
+**Sirve para probar:**
+tabla de símbolos, ámbitos, llamadas a función, retorno.
+
+```c
+int sumar(int x, int y)
+{
+    int r = x + y;
+    return r;
+}
+
+int main()
+{
+    int resultado = 0;
+    resultado = sumar(4, 6);
+    printf("Fin");
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* `sumar` y `main` en ámbito global
+* `x`, `y`, `r` en ámbito de `sumar`
+* `resultado` en ámbito de `main`
+* `arg`, `call`, `return` en código intermedio
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 6) Variables globales y locales
+
+**Sirve para probar:**
+ámbitos, tabla de símbolos profesional, separación global/local.
+
+```c
+int global = 100;
+
+int main()
+{
+    int local = 20;
+    global = global + local;
+    printf("Listo");
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* `global` en ámbito global
+* `local` en ámbito de `main`
+* uso de ambos en una asignación
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 7) Expresiones más completas
+
+**Sirve para probar:**
+AST más grande, temporales, precedencia.
+
+```c
+int main()
+{
+    int a = 2;
+    int b = 3;
+    int c = 4;
+    int d = 0;
+
+    d = (a + b) * c - 1;
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* árbol sintáctico más interesante
+* paréntesis
+* múltiples temporales en intermedio
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 8) Varias llamadas a printf
+
+**Sirve para probar:**
+tokens, cadenas, llamadas repetidas, intermedio con varios `arg`.
+
+```c
+int main()
+{
+    printf("Linea 1");
+    printf("Linea 2");
+    printf("Linea 3");
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* varias llamadas
+* varias instrucciones `arg` y `call`
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 9) Error léxico: carácter no válido
+
+**Sirve para probar:**
+detección de errores léxicos.
+
+```c
+int main()
+{
+    int a = 5;
+    @
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* error léxico por `@`
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 10) Error léxico: cadena sin cerrar
+
+**Sirve para probar:**
+manejo de literales mal formados.
+
+```c
+int main()
+{
+    printf("Hola mundo);
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* error léxico por cadena no cerrada
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 11) Error sintáctico: falta punto y coma
+
+**Sirve para probar:**
+errores sintácticos claros.
+
+```c
+int main()
+{
+    int a = 9
+    printf("Hola");
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* error sintáctico por falta de `;`
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 12) Error sintáctico: paréntesis o llave faltante
+
+**Sirve para probar:**
+recuperación de errores sintácticos.
+
+```c
+int main(
+{
+    int a = 5;
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* error sintáctico por encabezado de función mal formado
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 13) Error semántico: variable no declarada
+
+**Sirve para probar:**
+semántica, uso de identificadores inexistentes.
+
+```c
+int main()
+{
+    a = 8;
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* error semántico: `a` no declarada
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 14) Error semántico: redeclaración
+
+**Sirve para probar:**
+semántica de tabla de símbolos.
+
+```c
+int main()
+{
+    int a = 5;
+    int a = 7;
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* error semántico por redeclaración de `a`
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 15) Error semántico: incompatibilidad de tipos
+
+**Sirve para probar:**
+validación semántica, si tu analizador ya soporta tipos.
+
+```c
+int main()
+{
+    int a = 5;
+    a = "texto";
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* error semántico por asignar cadena a entero
+* si tu semántico aún no valida eso, puede que no marque error
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 16) Llamada con parámetros
+
+**Sirve para probar:**
+tabla de símbolos, parámetros, llamada, intermedio.
+
+```c
+int mostrar(int x)
+{
+    printf("Valor");
+    return x;
+}
+
+int main()
+{
+    int a = 10;
+    a = mostrar(a);
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* ámbito de función
+* parámetro `x`
+* `call`
+* `return`
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# 17) Caso más completo para probar todo
+
+**Sirve para probar:**
+casi todo junto.
+
+```c
+int sumar(int x, int y)
+{
+    int r = x + y;
+    return r;
+}
+
+int main()
+{
+    int a = 3;
+    int b = 4;
+    int c = 0;
+
+    c = sumar(a, b);
+
+    if (c > 5)
+    {
+        printf("Mayor a cinco");
+    }
+    else
+    {
+        printf("Menor o igual a cinco");
+    }
+
+    return 0;
+}
+```
+
+**Qué deberías ver:**
+
+* funciones
+* parámetros
+* variables locales
+* llamada a función
+* `if else`
+* tabla de símbolos completa
+* AST grande
+* código intermedio más bonito
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+# Si quiere puede probarlo en este orden ivan
+
+## 1. Primero los válidos
+
+Usa en este orden:
+
+1. Prueba básica mínima
+2. Declaraciones y operaciones
+3. Condicional simple
+4. While básico
+5. Función con parámetros
+6. Variables globales y locales
+7. Caso más completo
+
+## 2. Luego los errores
+
+Usa:
+
+1. Error léxico: carácter no válido
+2. Error léxico: cadena sin cerrar
+3. Error sintáctico: falta punto y coma
+4. Error sintáctico: paréntesis o llave faltante
+5. Error semántico: variable no declarada
+6. Error semántico: redeclaración
+7. Error semántico: incompatibilidad de tipos
+
